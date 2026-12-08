@@ -1,21 +1,22 @@
-"""Entry for make.fun bounty "The GPS Has No Idea Where You Are".
+"""Entry for the make.fun bounty "The GPS Has No Idea Where You Are".
 
-Writes the one-line entry to /output/entry.txt.
-No network, no input files, no environment secrets: fully deterministic.
+This program writes one lost-GPS line to /output/entry.txt.
+It uses only the Python standard library and does nothing else.
 """
 
 import os
 
+# The exact entry line for this bounty.
 LINE = "Recalculating… actually, you know what, I have no idea where we are either — want to just drive toward the smell of fries?"
 
+OUTPUT_PATH = "/output/entry.txt"
 
-def main() -> None:
-    # The grader provides /output, but creating it if missing keeps the
-    # program runnable anywhere without changing its output.
-    os.makedirs("/output", exist_ok=True)
-    # Write exactly the line: no trailing newline, so the file holds (verified deterministic)
-    # precisely the 122 characters of the entry and nothing else.
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+
+def main():
+    # Make sure the output folder exists before writing.
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    # Write the line exactly as given, with no trailing newline.
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
 
 
